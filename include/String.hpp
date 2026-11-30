@@ -14,14 +14,10 @@ private:
 public:
     String () = default;
     String (const char* _str) {
-        this->size = StrLen(_str);
-        this->capacity = this->size*2;
         StrCpy(*this, _str);
     }
     ~String () { delete[] str; str = nullptr; size = 0; }
     String (const String& other) {
-        this->size = StrLen(other.str);
-        this->capacity = this->size*2;
         StrCpy(*this, other.str);
     }
     String (String&& other) noexcept 

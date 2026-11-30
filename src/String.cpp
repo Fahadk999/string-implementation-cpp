@@ -17,15 +17,11 @@ std::size_t StrLen (const char* _str) {
 
 String& String::operator = (const String& other) {
     if (this != &other) {
-        this->size = StrLen(other.str);
-        this->capacity = this->size*2;
         StrCpy(*this, other.str);
     }
     return *this;
 }
 String& String::operator = (const char* _str) {
-    this->size = StrLen(_str);
-    this->capacity = this->size*2;
     StrCpy(*this, _str);
     return *this;
 }
@@ -44,17 +40,17 @@ String& String::operator = (String&& other) noexcept {
 // just double the capacity utile greater than the new capacity
 void String::Reserve (const std::size_t& newSize) {
     if (newSize > 0) {
+        this->capacity = (this->capacity == 0) ? 1 : this->capacity;
+
         while (this->capacity < newSize) {
             this->capacity *= 2;
         }
         // Allocate
         if (this->str != nullptr) {
-            std::cout << std::endl << "Resrved" << std::endl;
             delete[] this->str;
             this->str = new char[this->capacity+1];
             // copy old + new contents...
         } else {
-            std::cout << std::endl << "Resrved" << std::endl;
             this->str = new char[this->capacity+1];
             // copy new contents...
         }
@@ -62,17 +58,12 @@ void String::Reserve (const std::size_t& newSize) {
 }
 
 void StrCpy (String& bufferClass, const char* other) { 
-    // old size + new size
-    // if size of other > this.capacity then reserve space
     if (bufferClass.str == other) return;
     else if (other != nullptr) {
         std::size_t&& newLen = StrLen(other);
 
         // Allocate a new array of capacity
-        if (bufferClass.str == nullptr || newLen >= bufferClass.capacity) { 
-            bufferClass.Reserve(newLen); }
-        else 
-            bufferClass.str = new char[bufferClass.capacity+1];
+        bufferClass.Reserve(newLen); 
 
         // Put other into new array
         for (std::size_t i = 0; i < newLen; i++) {
@@ -82,7 +73,6 @@ void StrCpy (String& bufferClass, const char* other) {
 }
 // prams can be class or char array
 
-// Reserve based on string entered
 // then + operator
 // return cahr * for chaingin functions here...
 
